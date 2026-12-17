@@ -1,0 +1,15 @@
+{
+  "info": {"name": "PUB Bus Track API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key":"baseUrl","value":"http://localhost:5000/api"},{"key":"token","value":""},{"key":"deviceId","value":"GPS-PUB-01"},{"key":"deviceToken","value":""}],
+  "item": [
+    {"name":"Health","request":{"method":"GET","url":"{{baseUrl}}/health"}},
+    {"name":"Signup","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"email\": \"student@example.com\",\n  \"password\": \"12345678\",\n  \"full_name\": \"Akash Islam\",\n  \"role\": \"student\",\n  \"id_number\": \"PUB-22001\",\n  \"department\": \"CSE\",\n  \"phone_number\": \"01700000000\"\n}"},"url":"{{baseUrl}}/auth/signup"}},
+    {"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"email\": \"admin1@pub.ac.bd\",\n  \"password\": \"change_this_password\"\n}"},"url":"{{baseUrl}}/auth/login"}},
+    {"name":"Session","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/auth/session"}},
+    {"name":"Routes","request":{"method":"GET","url":"{{baseUrl}}/routes"}},
+    {"name":"Buses","request":{"method":"GET","url":"{{baseUrl}}/buses"}},
+    {"name":"Bus schedules","request":{"method":"GET","url":"{{baseUrl}}/bus-schedules"}},
+    {"name":"Live tracking","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/tracking/live"}},
+    {"name":"GPS update","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"device_id\": \"{{deviceId}}\",\n  \"device_token\": \"{{deviceToken}}\",\n  \"latitude\": 24.9223,\n  \"longitude\": 89.3490,\n  \"speed_kmh\": 28,\n  \"bearing\": 90,\n  \"accuracy_m\": 8,\n  \"satellites\": 9\n}"},"url":"{{baseUrl}}/gps/update"}}
+  ]
+}
